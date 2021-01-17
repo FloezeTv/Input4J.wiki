@@ -2,6 +2,24 @@ This is the same example as in the `README.md` in the repository.
 It shows you how to use the library with your own `InputSource` as defined [here](https://github.com/FloezeTv/Input4J/wiki/Getting-started:-create-your-own-InputSource).  
 It has some comments that should explain to you how this library works.
 
+Here is a basic configuration for our InpuSource.
+Remember to change `package` to your package.
+
+```xml
+<?xml version='1.1' encoding='UTF-8'?>
+<InputConfiguration>
+  <player num="0">
+    <configs for="package.ExampleInputSource">
+      <key name="input1">
+        <value class="package.ExampleInputSource..Config">
+          <value>256</value>
+        </value>
+      </key>
+    </configs>
+  </player>
+</InputConfiguration>
+```
+
 ```java
 import java.io.IOException;
 
@@ -44,3 +62,32 @@ public class Example {
 
 }
 ```
+
+When running this example the output should look like this:
+
+```
+InputMap: {0={input1=384}}
+InputMap: {0={input2=192, input1=384}}
+Configuration:
+<?xml version='1.1' encoding='UTF-8'?>
+<InputConfiguration>
+  <player num="0">
+    <configs for="package.ExampleInputSource">
+      <key name="input2">
+        <value class="package.ExampleInputSource..Config">
+          <value>128</value>
+        </value>
+      </key>
+      <key name="input1">
+        <value class="package.ExampleInputSource..Config">
+          <value>256</value>
+        </value>
+      </key>
+    </configs>
+  </player>
+</InputConfiguration>
+```
+
+The first line is the InputMap with only the configuration from the loaded config.  
+The second line is the InputMap with the newly added configuration.  
+The rest is the new configuration, that would normally be saved and loaded the next time.
